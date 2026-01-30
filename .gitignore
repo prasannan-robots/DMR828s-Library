@@ -1,0 +1,41 @@
+# Arduino IDE temporary files
+*.o
+*.a
+*.so
+*.pyc
+__pycache__/
+.DS_Store
+Thumbs.db
+
+# Build artifacts
+/build/
+/dist/
+*.egg-info/
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+
+# Python virtual environments
+venv/
+env/
+ENV/
+
+# Node modules (if using Node)
+node_modules/
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+
+# Arduino specific
+hardware/
+.pio/
+.pioenvs/
+.clang-format

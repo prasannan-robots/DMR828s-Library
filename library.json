@@ -1,36 +1,50 @@
 {
   "name": "DMR828S",
   "version": "2.0.0",
-  "description": "Refactored driver library for DMR818S/DMR828S DMR radio modules with both low-level protocol access and high-level convenience functions. Supports event handling, configuration management, and direct protocol manipulation.",
+  "author": "Prasanna",
+  "maintainer": "Prasanna <your_email@example.com>",
+  "license": "MIT",
+  "description": "Complete DMR828S/DMR818S radio library with voice calls, SMS messaging, emergency features, and full protocol support. Includes 35+ commands, callbacks, and both high-level and low-level APIs.",
+  "homepage": "https://github.com/yourname/DMR828S",
   "keywords": [
     "dmr",
     "radio",
     "dmr828s",
     "dmr818s",
-    "walkie",
+    "walkie-talkie",
     "sms",
+    "messaging",
     "digital",
     "protocol",
     "esp32",
-    "arduino"
+    "arduino",
+    "communication",
+    "iot",
+    "telemetry"
   ],
-  "authors": [
-    {
-      "name": "Your Name",
-      "email": "you@example.com"
-    }
+  "category": "Communication",
+  "architectures": [
+    "esp32",
+    "esp8266",
+    "avr"
   ],
-  "license": "MIT",
+  "types": [
+    "Arduino"
+  ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/yourname/DMR828S"
+    "url": "https://github.com/yourname/DMR828S.git"
   },
-  "frameworks": ["arduino"],
-  "platforms": ["espressif32", "espressif8266", "atmelavr"],
+  "providesIncludes": [
+    "DMR828S.h",
+    "DMR828S_utils.h"
+  ],
   "build": {
     "srcFilter": [
-      "+<*.cpp>",
-      "+<*.h>"
+      "+<src/*>",
+      "-<*/.git/*>",
+      "-<*/examples/*>",
+      "-<*/test/*>"
     ]
   }
 }

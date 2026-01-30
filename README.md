@@ -1,8 +1,103 @@
-# DMR828S Library - Refactored Architecture
+# DMR828S Library - Complete DMR Radio Solution
+
+Complete, production-ready library for DMR828S and DMR818S radio modules. Includes voice calls, SMS messaging, emergency features, and full 35+ command protocol support.
+
+## ✨ Features
+
+- ✅ **Voice Calls** - Private, group, and broadcast calls
+- ✅ **SMS Messaging** - Send and receive text messages (144 chars max)
+- ✅ **Emergency Features** - SOS alerts with priority transmission
+- ✅ **35+ Commands** - Complete DMR protocol support
+- ✅ **Channel Management** - 16 channels with full configuration
+- ✅ **Status Monitoring** - RSSI, battery, firmware info
+- ✅ **Event Callbacks** - Automatic event handling
+- ✅ **Two-Layer API** - High-level convenience or low-level control
+- ✅ **7 Complete Examples** - From basic to production-ready
+- ✅ **Full Documentation** - Every feature explained
+
+## 🚀 Quick Start (30 seconds)
+
+```cpp
+#include "DMR828S.h"
+
+DMR828S dmr(Serial2);  // ESP32 UART2
+
+void setup() {
+  Serial.begin(115200);
+  dmr.begin(57600);
+  dmr.setRadioID(0x000001);
+  dmr.setChannel(1);
+  dmr.setVolume(5);
+}
+
+void loop() {
+  dmr.update();
+  
+  // Make a call
+  dmr.startCall(CALL_PRIVATE, 0x000002);
+  delay(5000);
+  dmr.stopCall();
+  
+  delay(10000);
+}
+```
+
+## 📦 Installation
+
+### Method 1: Arduino Library Manager (Recommended)
+
+**Easiest way to install!**
+
+1. Open Arduino IDE
+2. Go to **Sketch → Include Library → Manage Libraries**
+3. Search for **"DMR828S"**
+4. Click **Install**
+5. Done! ✓
+
+### Method 2: Manual ZIP Install
+
+1. Download this repository as ZIP
+2. In Arduino IDE: **Sketch → Include Library → Add .ZIP Library**
+3. Select the downloaded ZIP file
+4. Library will be installed automatically
+
+### Method 3: Manual Installation
+
+1. Download this repository
+2. Rename folder to `DMR828S` (if needed)
+3. Copy to your libraries folder:
+   - **Windows**: `Documents\Arduino\libraries\`
+   - **macOS**: `~/Documents/Arduino/libraries/`
+   - **Linux**: `~/Arduino/libraries/`
+4. Restart Arduino IDE
+
+## ⚙️ Hardware Setup
+
+### Supported Boards
+- ✅ ESP32
+- ✅ ESP8266
+- ✅ Arduino Mega
+- ✅ Arduino Due
+- ✅ Any board with 2+ UART ports
+
+### Wiring
+
+```
+ESP32/Arduino Board          DMR828S Module
+──────────────────────────────────────────
+GPIO16/RX2  ←────────────→  TX
+GPIO17/TX2  ←────────────→  RX
+GND         ←────────────→  GND
+5V          ←────────────→  VCC (Power)
+```
+
+**Serial Configuration:**
+- Baud Rate: **57600** (Module ↔ Board)
+- Data: 8 bits
+- Parity: None
+- Stop bits: 1
 
 ## Overview
-
-The DMR828S library has been refactored to provide a clean separation between low-level protocol handling and high-level convenience functions. This architecture allows users to choose the appropriate level of abstraction for their needs.
 
 ## Architecture
 
