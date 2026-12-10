@@ -120,6 +120,15 @@ bool DMR828S_Utils::readFrame(DMRFrame &f)
 
         if (idx >= 8) {
             uint16_t payloadLen = (buf[6] << 8) | buf[7];
+
+            // Guard against a payload larger than DMRFrame.data (256). Without
+            // this, the copy below overflowed f.data on a malformed/oversized
+            // length field. Drop the frame and resync.
+            if (payloadLen > sizeof(f.data)) {
+                idx = 0;
+                return false;
+            }
+
             uint16_t expectedLen = 1 + 3 + 2 + 2 + payloadLen + 1;
 
             if (idx == expectedLen) {
