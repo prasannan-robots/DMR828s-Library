@@ -2,10 +2,10 @@
   "name": "DMR828S",
   "version": "2.0.0",
   "author": "Prasanna",
-  "maintainer": "Prasanna <your_email@example.com>",
+  "maintainer": "Prasanna (prasannan-robots)",
   "license": "MIT",
   "description": "Complete DMR828S/DMR818S radio library with voice calls, SMS messaging, emergency features, and full protocol support. Includes 35+ commands, callbacks, and both high-level and low-level APIs.",
-  "homepage": "https://github.com/yourname/DMR828S",
+  "homepage": "https://github.com/prasannan-robots/DMR828s-Library",
   "keywords": [
     "dmr",
     "radio",
@@ -33,7 +33,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/yourname/DMR828S.git"
+    "url": "https://github.com/prasannan-robots/DMR828s-Library.git"
   },
   "providesIncludes": [
     "DMR828S.h",
